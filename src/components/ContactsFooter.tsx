@@ -41,6 +41,16 @@ export default function ContactsFooter() {
       {/* Galaxy background — minimal small interactive stars + nebula glow */}
       <StarfieldBackground starCount={150} backgroundColor="#02030a" />
 
+      {/* Top edge blend — fades from the domains glass above into the galaxy */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-32"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(10,14,31,0.7) 0%, transparent 100%)",
+        }}
+      />
+
       <div className="relative z-10 mx-auto max-w-7xl px-6 pt-20 sm:pt-24">
         {/* Minimal header */}
         <motion.div

@@ -158,6 +158,25 @@ export default function DomainsScroll() {
         }}
       />
 
+      {/* Top edge blend — fades from hero above into the glass */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-48"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(5,8,16,0.85) 0%, rgba(5,8,16,0.5) 50%, transparent 100%)",
+        }}
+      />
+      {/* Bottom edge blend — fades glass into the contacts galaxy below */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-32"
+        style={{
+          background:
+            "linear-gradient(0deg, rgba(2,3,10,0.8) 0%, transparent 100%)",
+        }}
+      />
+
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         {/* Minimal header */}
         <motion.div

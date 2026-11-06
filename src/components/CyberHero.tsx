@@ -16,6 +16,17 @@ export default function CyberHero() {
       {/* Top nav */}
       <HeroNav />
 
+      {/* Bottom edge blend — fades hero video into near-black at the bottom
+          so it blends seamlessly into the domains glassmorphism below */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-56"
+        style={{
+          background:
+            "linear-gradient(0deg, rgba(5,8,16,0.95) 0%, rgba(5,8,16,0.7) 40%, rgba(15,21,53,0.3) 75%, transparent 100%)",
+        }}
+      />
+
       {/* EST. 2025 badge — header, just below the nav bar */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}
