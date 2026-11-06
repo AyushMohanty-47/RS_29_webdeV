@@ -14,6 +14,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { useState } from "react";
+import StarfieldBackground from "./StarfieldBackground";
 
 /**
  * Contacts / footer — minimal, dark blue + dark red.
@@ -35,8 +36,11 @@ export default function ContactsFooter() {
   return (
     <footer
       id="contact"
-      className="relative overflow-hidden bg-gradient-to-b from-transparent via-black/50 to-black/90 text-white"
+      className="relative overflow-hidden bg-[#02030a] text-white"
     >
+      {/* Galaxy background — minimal small interactive stars + nebula glow */}
+      <StarfieldBackground starCount={150} backgroundColor="#02030a" />
+
       <div className="relative z-10 mx-auto max-w-7xl px-6 pt-20 sm:pt-24">
         {/* Minimal header */}
         <motion.div
