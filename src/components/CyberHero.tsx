@@ -35,12 +35,12 @@ export default function CyberHero() {
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, delay: 0.35 }}
-          className="font-display text-4xl font-light uppercase leading-[0.95] tracking-[0.05em] sm:text-6xl md:text-7xl"
+          className="font-display text-3xl font-light uppercase leading-[0.95] tracking-[0.05em] whitespace-nowrap sm:text-5xl md:text-6xl lg:text-7xl"
         >
-          <span className="glitch flicker block text-white" data-text="ROBOTICS">
+          <span className="glitch flicker inline-block text-white" data-text="ROBOTICS">
             ROBOTICS
           </span>
-          <span className="mt-1 block tone-red font-normal">SOCIETY</span>
+          <span className="tone-red font-normal">&nbsp;SOCIETY</span>
         </motion.h1>
 
         {/* Anthem — minimal two-line */}
