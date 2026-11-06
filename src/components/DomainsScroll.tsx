@@ -205,23 +205,14 @@ export default function DomainsScroll() {
           </div>
         </motion.div>
 
-        {/* Domains console image — replaces the card grid */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.6 }}
-          className="relative z-10"
-        >
-          <img
-            src="/domains-console.png"
-            alt="Robotics Society domains — Coding, Structural, and Electronics modules"
-            className="mx-auto h-auto w-full max-w-6xl rounded-lg"
-            style={{
-              filter: "drop-shadow(0 8px 32px rgba(0, 212, 255, 0.15))",
-            }}
-          />
-        </motion.div>
+        {/* Domain cards grid — scrollable */}
+        <div className="cyber-scroll relative z-10 max-h-[78vh] overflow-y-auto pr-2">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {DOMAINS.map((d, i) => (
+              <DomainCard key={d.id} domain={d} delay={i * 0.05} />
+            ))}
+          </div>
+        </div>
 
         {/* Minimal stats strip */}
         <motion.div
