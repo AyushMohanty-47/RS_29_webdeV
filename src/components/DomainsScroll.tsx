@@ -104,8 +104,10 @@ export default function DomainsScroll() {
         {/* Domain cards sliding from EXTREME LEFT → EXTREME RIGHT in an infinite loop.
             2 sets of cards with NO gap between them (padding on each card instead).
             This ensures -50% = exactly one set width = seamless loop.
-            Cards travel from the extreme left edge to the extreme right edge. */}
-        <div className="relative z-10 overflow-hidden py-8">
+            Cards travel from the extreme left edge to the extreme right edge.
+            The slideshow container uses px-0 (no horizontal padding) so cards
+            go truly edge-to-edge, while the rest of the section keeps px-0.25. */}
+        <div className="relative z-10 overflow-hidden py-8 px-0">
           <motion.div
             className="flex w-max"
             animate={{ x: ["-50%", "0%"] }}
