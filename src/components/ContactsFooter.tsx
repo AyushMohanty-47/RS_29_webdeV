@@ -222,7 +222,7 @@ export default function ContactsFooter() {
             <a href="#" className="transition-colors hover:tone-blue">privacy</a>
             <a href="#" className="transition-colors hover:tone-blue">conduct</a>
             <a href="#" className="transition-colors hover:tone-blue">press</a>
-            <span className="tone-red">{"v2.077"}</span>
+            <span className="tone-red">{"v16.0"}</span>
           </div>
         </div>
       </div>

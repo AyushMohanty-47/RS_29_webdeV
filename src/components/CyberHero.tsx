@@ -137,7 +137,7 @@ function HeroNav() {
         ))}
       </ul>
       <div className="font-mono-cyber text-[9px] uppercase tracking-[0.3em] text-zinc-600">
-        v2.077
+        v16.0
       </div>
     </motion.nav>
   );
