@@ -73,7 +73,7 @@ export default function DomainsScroll() {
         }}
       />
 
-      <div className="relative z-10 mx-auto w-full px-0">
+      <div className="relative z-10 mx-auto max-w-7xl px-0.25">
         {/* Minimal header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

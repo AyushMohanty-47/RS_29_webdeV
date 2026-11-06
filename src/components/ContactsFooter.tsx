@@ -51,7 +51,7 @@ export default function ContactsFooter() {
         }}
       />
 
-      <div className="relative z-10 mx-auto w-full px-0 pt-20 sm:pt-24">
+      <div className="relative z-10 mx-auto max-w-7xl px-0.25 pt-20 sm:pt-24">
         {/* Minimal header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -224,7 +224,7 @@ export default function ContactsFooter() {
       </div>
 
       {/* Bottom bar */}
-      <div className="relative z-10 border-t border-white/5 bg-black/70 px-0 py-4">
+      <div className="relative z-10 border-t border-white/5 bg-black/70 px-0.25 py-4">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 font-mono-cyber text-[9px] uppercase tracking-[0.25em] md:flex-row">
           <div className="flex items-center gap-2">
             <span className="inline-block h-2 w-2 rotate-45 border border-blue-400 pulse-glow-blue" />
