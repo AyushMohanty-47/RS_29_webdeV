@@ -1,127 +1,23 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  Brain,
-  Eye,
-  Plane,
-  Bot,
-  Network,
-  CircuitBoard,
-  Radar,
-  Armchair,
-  type LucideIcon,
-} from "lucide-react";
+import GlitchCard from "./GlitchCard";
 
-interface Domain {
-  id: string;
-  index: string;
-  title: string;
-  tagline: string;
-  icon: LucideIcon;
-  stack: string[];
-  stat: string;
-  statLabel: string;
-  color: string;
-  colorRgb: string; // "r, g, b" for rgba()
-}
-
-const DOMAINS: Domain[] = [
+const DOMAIN_CARDS = [
   {
-    id: "autonomy",
-    index: "01",
-    title: "Autonomy",
-    tagline: "Perception → planning → control",
-    icon: Radar,
-    stack: ["ROS2", "LiDAR", "MPC"],
-    stat: "47ms",
-    statLabel: "latency",
-    color: "#00fff7",
-    colorRgb: "0, 255, 247",
+    src: "/card-coding.png",
+    alt: "Coding domain — Robotics Society VSSUT",
+    title: "Coding",
   },
   {
-    id: "vision",
-    index: "02",
-    title: "Vision",
-    tagline: "Real-time neural perception",
-    icon: Eye,
-    stack: ["PyTorch", "CUDA", "TensorRT"],
-    stat: "142 FPS",
-    statLabel: "throughput",
-    color: "#ff003c",
-    colorRgb: "255, 0, 60",
+    src: "/card-structural.png",
+    alt: "Structural domain — Robotics Society VSSUT",
+    title: "Structural",
   },
   {
-    id: "ai",
-    index: "03",
-    title: "AI / ML",
-    tagline: "Reinforcement learning agents",
-    icon: Brain,
-    stack: ["JAX", "Isaac", "LoRA"],
-    stat: "1.2M",
-    statLabel: "sim steps/s",
-    color: "#b026ff",
-    colorRgb: "176, 38, 255",
-  },
-  {
-    id: "drones",
-    index: "04",
-    title: "Drones",
-    tagline: "Swarm + FPV autonomy",
-    icon: Plane,
-    stack: ["PX4", "VIO", "MAVLink"],
-    stat: "32 units",
-    statLabel: "swarm size",
-    color: "#ff7b00",
-    colorRgb: "255, 123, 0",
-  },
-  {
-    id: "manipulation",
-    index: "05",
-    title: "Manipulation",
-    tagline: "Dexterous arms + grippers",
-    icon: Armchair,
-    stack: ["MoveIt2", "URDF", "BLDC"],
-    stat: "0.05mm",
-    statLabel: "repeatability",
-    color: "#39ff14",
-    colorRgb: "57, 255, 20",
-  },
-  {
-    id: "swarm",
-    index: "06",
-    title: "Swarm",
-    tagline: "Decentralized collective behavior",
-    icon: Network,
-    stack: ["ESP-NOW", "Boids", "Gazebo"],
-    stat: "256",
-    statLabel: "mesh nodes",
-    color: "#fcee0a",
-    colorRgb: "252, 238, 10",
-  },
-  {
-    id: "humanoid",
-    index: "07",
-    title: "Humanoid",
-    tagline: "Bipedal locomotion & balance",
-    icon: Bot,
-    stack: ["Mujoco", "QP", "ZMP"],
-    stat: "1.6 m/s",
-    statLabel: "walk speed",
-    color: "#1e90ff",
-    colorRgb: "30, 144, 255",
-  },
-  {
-    id: "iot",
-    index: "08",
-    title: "IoT",
-    tagline: "Firmware, FPGAs, edge inference",
-    icon: CircuitBoard,
-    stack: ["FreeRTOS", "Zephyr", "KiCad"],
-    stat: "3.4 mA",
-    statLabel: "sleep current",
-    color: "#ff00d4",
-    colorRgb: "255, 0, 212",
+    src: "/card-electronics.png",
+    alt: "Electronics domain — Robotics Society VSSUT",
+    title: "Electronics",
   },
 ];
 
@@ -205,13 +101,24 @@ export default function DomainsScroll() {
           </div>
         </motion.div>
 
-        {/* Domain cards grid — scrollable */}
-        <div className="cyber-scroll relative z-10 max-h-[78vh] overflow-y-auto pr-2">
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {DOMAINS.map((d, i) => (
-              <DomainCard key={d.id} domain={d} delay={i * 0.05} />
-            ))}
-          </div>
+        {/* Three domain cards in a horizontal line — each glitches continuously on hover */}
+        <div className="relative z-10 flex flex-col items-center justify-center gap-6 py-8 md:flex-row md:gap-8">
+          {DOMAIN_CARDS.map((card, i) => (
+            <motion.div
+              key={card.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className="w-full max-w-sm"
+            >
+              <GlitchCard
+                src={card.src}
+                alt={card.alt}
+                className="rounded-lg"
+              />
+            </motion.div>
+          ))}
         </div>
 
         {/* Minimal stats strip */}
@@ -246,109 +153,3 @@ export default function DomainsScroll() {
   );
 }
 
-function DomainCard({ domain, delay }: { domain: Domain; delay: number }) {
-  const Icon = domain.icon;
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.4, delay }}
-      className="group relative flex flex-col gap-3 overflow-hidden rounded-xl p-5"
-      style={{
-        // Bold colored gradient background per domain + glassmorphism
-        background: `linear-gradient(135deg, rgba(${domain.colorRgb}, 0.22) 0%, rgba(${domain.colorRgb}, 0.08) 50%, rgba(10, 14, 31, 0.6) 100%)`,
-        backdropFilter: "blur(12px) saturate(140%)",
-        WebkitBackdropFilter: "blur(12px) saturate(140%)",
-        border: `1px solid rgba(${domain.colorRgb}, 0.4)`,
-        boxShadow: `0 4px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06)`,
-        transition: "all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1)",
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.borderColor = domain.color;
-        e.currentTarget.style.boxShadow = `0 8px 30px rgba(${domain.colorRgb}, 0.3), 0 0 20px rgba(${domain.colorRgb}, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1)`;
-        e.currentTarget.style.transform = "translateY(-4px)";
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.borderColor = `rgba(${domain.colorRgb}, 0.4)`;
-        e.currentTarget.style.boxShadow = `0 4px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06)`;
-        e.currentTarget.style.transform = "translateY(0)";
-      }}
-    >
-      {/* Giant watermark index in background */}
-      <span
-        className="pointer-events-none absolute -right-2 -top-4 font-display text-7xl font-black leading-none opacity-10"
-        style={{ color: domain.color }}
-      >
-        {domain.index}
-      </span>
-
-      {/* Index + icon row */}
-      <div className="relative flex items-start justify-between">
-        <span
-          className="font-display text-sm font-bold tracking-widest"
-          style={{ color: domain.color }}
-        >
-          {domain.index}
-        </span>
-        <div
-          className="flex h-10 w-10 items-center justify-center rounded-lg transition-transform group-hover:scale-110"
-          style={{
-            background: `rgba(${domain.colorRgb}, 0.15)`,
-            border: `1px solid rgba(${domain.colorRgb}, 0.5)`,
-            color: domain.color,
-            boxShadow: `0 0 12px rgba(${domain.colorRgb}, 0.3)`,
-          }}
-        >
-          <Icon className="h-5 w-5" />
-        </div>
-      </div>
-
-      {/* Title */}
-      <div className="relative">
-        <h3 className="font-display text-lg font-bold uppercase tracking-wide text-white">
-          {domain.title}
-        </h3>
-        <p
-          className="mt-1 font-mono-cyber text-[10px] uppercase tracking-[0.15em]"
-          style={{ color: domain.color }}
-        >
-          {domain.tagline}
-        </p>
-      </div>
-
-      {/* Stack chips */}
-      <div className="relative flex flex-wrap gap-1.5">
-        {domain.stack.map((s) => (
-          <span
-            key={s}
-            className="rounded px-2 py-0.5 font-mono-cyber text-[9px] uppercase tracking-wider"
-            style={{
-              border: `1px solid rgba(${domain.colorRgb}, 0.4)`,
-              color: domain.color,
-              background: `rgba(${domain.colorRgb}, 0.1)`,
-            }}
-          >
-            {s}
-          </span>
-        ))}
-      </div>
-
-      {/* Stat */}
-      <div
-        className="relative mt-auto flex items-baseline gap-1.5 border-t pt-3"
-        style={{ borderColor: `rgba(${domain.colorRgb}, 0.15)` }}
-      >
-        <span
-          className="font-display text-2xl font-bold"
-          style={{ color: domain.color, textShadow: `0 0 10px rgba(${domain.colorRgb}, 0.6)` }}
-        >
-          {domain.stat}
-        </span>
-        <span className="font-mono-cyber text-[9px] uppercase tracking-wider text-zinc-500">
-          {domain.statLabel}
-        </span>
-      </div>
-    </motion.article>
-  );
-}
