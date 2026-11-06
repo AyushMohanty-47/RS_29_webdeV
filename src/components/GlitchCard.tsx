@@ -26,19 +26,21 @@ export default function GlitchCard({
   const hoveringRef = useRef(false);
 
   // Glitch loop — runs continuously via setInterval, but only sets glitch
-  // state when hovering is true
+  // state when hovering is true. Increased intensity: 80ms interval (faster).
   useEffect(() => {
     const tick = () => {
       if (!hoveringRef.current) return;
       setSlice({
-        a1: Math.floor(Math.random() * 60) + 5,
-        a2: 60 - Math.floor(Math.random() * 20),
-        b1: Math.floor(Math.random() * 60) + 5,
-        b2: 60 - Math.floor(Math.random() * 20),
-        jitter: Math.floor(Math.random() * 5) - 2,
+        // Thicker slices (wider range) for more visible glitching
+        a1: Math.floor(Math.random() * 70) + 3,
+        a2: 50 - Math.floor(Math.random() * 25),
+        b1: Math.floor(Math.random() * 70) + 3,
+        b2: 50 - Math.floor(Math.random() * 25),
+        // Bigger jitter (±4px)
+        jitter: Math.floor(Math.random() * 8) - 4,
       });
     };
-    const interval = setInterval(tick, 130);
+    const interval = setInterval(tick, 80);
     return () => clearInterval(interval);
   }, []);
 
@@ -55,7 +57,8 @@ export default function GlitchCard({
     };
   }, []);
 
-  const offset = hovering ? 5 : 0;
+  // Increased offset for more visible glitch separation
+  const offset = hovering ? 10 : 0;
 
   return (
     <div

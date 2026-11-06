@@ -112,9 +112,10 @@ export default function StarfieldBackground({
       const my = mouseRef.current.y;
 
       for (const star of starsRef.current) {
-        // Parallax — nearer stars (high depth) move more
-        const parallaxX = mx * star.depth * 35;
-        const parallaxY = my * star.depth * 35;
+        // Parallax — nearer stars (high depth) move more.
+        // Increased sensitivity: 80px max offset (was 35px).
+        const parallaxX = mx * star.depth * 80;
+        const parallaxY = my * star.depth * 80;
 
         const px = star.x * width + parallaxX;
         const py = star.y * height + parallaxY;

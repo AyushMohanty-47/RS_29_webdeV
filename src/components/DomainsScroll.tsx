@@ -101,24 +101,44 @@ export default function DomainsScroll() {
           </div>
         </motion.div>
 
-        {/* Three domain cards in a horizontal line — each glitches continuously on hover */}
-        <div className="relative z-10 flex flex-col items-center justify-center gap-6 py-8 md:flex-row md:gap-8">
-          {DOMAIN_CARDS.map((card, i) => (
-            <motion.div
-              key={card.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="w-full max-w-sm"
-            >
-              <GlitchCard
-                src={card.src}
-                alt={card.alt}
-                className="rounded-lg"
-              />
-            </motion.div>
-          ))}
+        {/* Three domain cards sliding left → right in an infinite loop.
+            Each card glitches continuously on hover. Cards are duplicated
+            so the marquee loops seamlessly. Uses Framer Motion for smooth,
+            reliable infinite animation. */}
+        <div className="relative z-10 overflow-hidden py-8">
+          {/* Edge fade masks for smooth blend at left/right edges */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 left-0 z-20 w-24"
+            style={{ background: "linear-gradient(90deg, rgba(10,14,31,0.9) 0%, transparent 100%)" }}
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 right-0 z-20 w-24"
+            style={{ background: "linear-gradient(270deg, rgba(10,14,31,0.9) 0%, transparent 100%)" }}
+          />
+
+          {/* Sliding track — duplicated cards for seamless loop.
+              Animates from translateX(-33.33%) to translateX(0%) = left to right */}
+          <motion.div
+            className="flex w-max gap-8"
+            animate={{ x: ["-33.333%", "0%"] }}
+            transition={{
+              duration: 25,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+          >
+            {[...DOMAIN_CARDS, ...DOMAIN_CARDS, ...DOMAIN_CARDS].map((card, i) => (
+              <div key={`${card.title}-${i}`} className="w-72 shrink-0 sm:w-80">
+                <GlitchCard
+                  src={card.src}
+                  alt={card.alt}
+                  className="rounded-lg"
+                />
+              </div>
+            ))}
+          </motion.div>
         </div>
 
         {/* Minimal stats strip */}

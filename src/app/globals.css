@@ -334,3 +334,12 @@
   background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.7), rgba(0, 128, 255, 0.7), transparent);
   box-shadow: 0 0 6px rgba(0, 212, 255, 0.3);
 }
+
+/* Sliding cards marquee — left to right infinite loop.
+   The track is 3x the card set. We translate from -33.33% (showing
+   the middle set) to 0% (showing the first set), creating a seamless
+   rightward motion that loops infinitely. */
+@keyframes slideLeftToRight {
+  0% { transform: translateX(-33.333%); }
+  100% { transform: translateX(0%); }
+}
