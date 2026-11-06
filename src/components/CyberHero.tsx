@@ -11,12 +11,38 @@ export default function CyberHero() {
   return (
     <section
       id="hero"
-      className="scanlines relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden"
+      className="scanlines relative flex min-h-screen w-full flex-col items-center justify-between overflow-hidden"
     >
       {/* Top nav */}
       <HeroNav />
 
-      {/* Hero banner — ROBOTICS SOCIETY (the only hero element) */}
+      {/* EST. 2025 badge — header, just below the nav bar */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.2 }}
+        className="relative z-20 mt-20 flex items-center gap-3 px-6"
+      >
+        <span
+          className="h-px w-8"
+          style={{ background: "#00d4ff", boxShadow: "0 0 6px rgba(0,212,255,0.8)" }}
+        />
+        <span
+          className="font-mono-cyber text-[10px] uppercase tracking-[0.4em]"
+          style={{
+            color: "#00d4ff",
+            textShadow: "0 0 6px #00d4ff, 0 0 12px rgba(0,212,255,0.7), 0 0 24px rgba(0,212,255,0.4)",
+          }}
+        >
+          {"est. 2025"}
+        </span>
+        <span
+          className="h-px w-8"
+          style={{ background: "#00d4ff", boxShadow: "0 0 6px rgba(0,212,255,0.8)" }}
+        />
+      </motion.div>
+
+      {/* Hero banner — ROBOTICS SOCIETY (centered, middle of section) */}
       <motion.div
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -28,6 +54,43 @@ export default function CyberHero() {
           alt="Robotics Society — The Official Robotics Club of VSSUT, Burla"
           className="mx-auto h-auto w-full"
         />
+      </motion.div>
+
+      {/* Footer of the first section — anthem, CTAs, status */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.9, delay: 0.6 }}
+        className="relative z-20 mb-16 flex flex-col items-center gap-10 px-6 text-center"
+      >
+        {/* Anthem — minimal two-line */}
+        <p className="font-display text-xs font-light uppercase tracking-[0.4em] sm:text-sm">
+          <span className="tone-blue">Where Imagination</span>
+          <span className="mx-2 text-zinc-600">/</span>
+          <span className="tone-red">Meets Innovation</span>
+        </p>
+
+        {/* CTAs — minimal */}
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <a href="#domains" className="btn-neon">
+            Domains
+          </a>
+          <a href="#contact" className="btn-neon btn-neon-red">
+            Contact
+          </a>
+        </div>
+
+        {/* Status — minimal one line */}
+        <div className="flex items-center gap-4 font-mono-cyber text-[9px] uppercase tracking-[0.3em] text-zinc-500">
+          <span className="flex items-center gap-1.5">
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-green-400 pulse-glow-blue" />
+            <span className="tone-blue">online</span>
+          </span>
+          <span className="text-zinc-700">·</span>
+          <span>uplink 4.2 Gb/s</span>
+          <span className="text-zinc-700">·</span>
+          <span className="tone-red">47 nodes</span>
+        </div>
       </motion.div>
     </section>
   );
