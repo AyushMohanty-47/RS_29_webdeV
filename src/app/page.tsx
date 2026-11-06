@@ -1,18 +1,25 @@
+import VideoBackground from "@/components/VideoBackground";
 import CyberHero from "@/components/CyberHero";
 import DomainsScroll from "@/components/DomainsScroll";
 import ContactsFooter from "@/components/ContactsFooter";
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col bg-black">
-      {/* Section 1 — Hero: raining cyberpunk city (image 3 style) */}
-      <CyberHero />
+    <div className="relative min-h-screen w-full bg-black">
+      {/* Layer 0: live cyberpunk video — fixed behind everything */}
+      <VideoBackground />
 
-      {/* Section 2 — Domains: red-pink gradient scroll (image 2 style) */}
-      <DomainsScroll />
+      {/* Layer 1: scrollable content on top */}
+      <main className="relative z-10 flex min-h-screen flex-col">
+        {/* Section 1 — Hero: minimal, dark blue + dark red */}
+        <CyberHero />
 
-      {/* Section 3 — Contacts / Footer: yellow + red graffiti (image 1 style) */}
-      <ContactsFooter />
-    </main>
+        {/* Section 2 — Domains: full cyberpunk neon rainbow */}
+        <DomainsScroll />
+
+        {/* Section 3 — Contacts / Footer: minimal, dark blue + dark red */}
+        <ContactsFooter />
+      </main>
+    </div>
   );
 }

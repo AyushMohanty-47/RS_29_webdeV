@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import {
   Brain,
-  Cpu,
   Eye,
   Plane,
   Bot,
@@ -19,124 +18,112 @@ interface Domain {
   index: string;
   title: string;
   tagline: string;
-  description: string;
   icon: LucideIcon;
   stack: string[];
   stat: string;
   statLabel: string;
-  accent: string;
+  // CSS color value + matching utility class name
+  color: string;
+  neonClass: string;
 }
 
-// Accent colors alternate between RED and BLUE/CYAN for that signature cyberpunk feel
-const RED = "#ff0040";
-const CYAN = "#00d4ff";
-const BLUE = "#0080ff";
-const MAGENTA = "#d600ff";
-
+// Full cyberpunk neon rainbow — one accent per domain
 const DOMAINS: Domain[] = [
   {
     id: "autonomy",
     index: "01",
-    title: "Autonomous Systems",
-    tagline: "Self-driving perception → planning → control loop",
-    description:
-      "Full-stack autonomy stacks for ground vehicles and rovers. We fuse LiDAR, IMU and stereo vision into real-time SLAM pipelines that run on edge hardware under 50ms latency budgets.",
+    title: "Autonomy",
+    tagline: "Perception → planning → control",
     icon: Radar,
-    stack: ["ROS2", "LiDAR", "Kalman", "MPC"],
+    stack: ["ROS2", "LiDAR", "MPC"],
     stat: "47ms",
-    statLabel: "Perception latency",
-    accent: CYAN,
+    statLabel: "latency",
+    color: "#00fff7",
+    neonClass: "neon-cyan",
   },
   {
     id: "vision",
     index: "02",
-    title: "Computer Vision",
-    tagline: "Real-time neural perception pipelines",
-    description:
-      "From YOLO-based object detection to NeRF scene reconstruction, our vision crew ships models that see — under low light, motion blur, and adversarial conditions.",
+    title: "Vision",
+    tagline: "Real-time neural perception",
     icon: Eye,
-    stack: ["PyTorch", "TensorRT", "OpenCV", "CUDA"],
+    stack: ["PyTorch", "CUDA", "TensorRT"],
     stat: "142 FPS",
-    statLabel: "Inference throughput",
-    accent: RED,
+    statLabel: "throughput",
+    color: "#ff003c",
+    neonClass: "neon-red",
   },
   {
     id: "ai",
     index: "03",
-    title: "AI & Machine Learning",
-    tagline: "Reinforcement learning for embodied agents",
-    description:
-      "Sim-to-real transfer, imitation learning, and foundation-model fine-tuning for manipulation and locomotion. We train policies in Isaac Gym that survive contact with the real world.",
+    title: "AI / ML",
+    tagline: "Reinforcement learning agents",
     icon: Brain,
-    stack: ["JAX", "Isaac Gym", "RLlib", "LoRA"],
+    stack: ["JAX", "Isaac", "LoRA"],
     stat: "1.2M",
-    statLabel: "Sim steps / sec",
-    accent: BLUE,
+    statLabel: "sim steps/s",
+    color: "#b026ff",
+    neonClass: "neon-purple",
   },
   {
     id: "drones",
     index: "04",
-    title: "Drone & Aerial Tech",
-    tagline: "Swarm coordination and FPV autonomy",
-    description:
-      "Crazyflie swarms, PX4 flight stacks, and custom FPV racers. We build drones that race, swarm, and explore GPS-denied environments using onboard VIO.",
+    title: "Drones",
+    tagline: "Swarm + FPV autonomy",
     icon: Plane,
-    stack: ["PX4", "VIO", "MAVLink", "ESCs"],
+    stack: ["PX4", "VIO", "MAVLink"],
     stat: "32 units",
-    statLabel: "Synchronized swarm",
-    accent: MAGENTA,
+    statLabel: "swarm size",
+    color: "#ff7b00",
+    neonClass: "neon-orange",
   },
   {
     id: "manipulation",
     index: "05",
-    title: "Robotic Manipulation",
-    tagline: "Dexterous arms and end-effectors",
-    description:
-      "Six-DOF arms with custom grippers and force-controlled insertion tasks. We design end-effectors in CAD, print them in carbon-fiber nylon, and drive them with BLDC servos.",
+    title: "Manipulation",
+    tagline: "Dexterous arms + grippers",
     icon: Armchair,
-    stack: ["MoveIt2", "F/T Sensing", "URDF", "BLDC"],
+    stack: ["MoveIt2", "URDF", "BLDC"],
     stat: "0.05mm",
-    statLabel: "Repeatability",
-    accent: RED,
+    statLabel: "repeatability",
+    color: "#39ff14",
+    neonClass: "neon-green",
   },
   {
     id: "swarm",
     index: "06",
-    title: "Swarm Robotics",
+    title: "Swarm",
     tagline: "Decentralized collective behavior",
-    description:
-      "Bio-inspired algorithms for hundreds of low-cost agents. We study flocking, foraging, and self-assembly using Kilombots and custom ESP32-S3 mesh nodes.",
     icon: Network,
-    stack: ["ESP-NOW", "Gazebo", "Boids", "Consensus"],
-    stat: "256 nodes",
-    statLabel: "Mesh network",
-    accent: CYAN,
+    stack: ["ESP-NOW", "Boids", "Gazebo"],
+    stat: "256",
+    statLabel: "mesh nodes",
+    color: "#fcee0a",
+    neonClass: "neon-yellow",
   },
   {
     id: "humanoid",
     index: "07",
-    title: "Humanoid Robotics",
+    title: "Humanoid",
     tagline: "Bipedal locomotion & balance",
-    description:
-      "Whole-body control for bipeds using QP-based inverse dynamics and ZMP stabilization. Our flagship humanoid prototype walks, squats, and recovers from shoves.",
     icon: Bot,
-    stack: ["Pinocchio", "QP", "ZMP", "Mujoco"],
+    stack: ["Mujoco", "QP", "ZMP"],
     stat: "1.6 m/s",
-    statLabel: "Walk speed",
-    accent: BLUE,
+    statLabel: "walk speed",
+    color: "#1e90ff",
+    neonClass: "neon-blue",
   },
   {
     id: "iot",
     index: "08",
-    title: "IoT & Embedded Systems",
-    tagline: "Firmware, FPGAs, and edge inference",
-    description:
-      "Bare-metal C, RTOS multitasking, and custom PCB design. We fabricate in-house and ship field-deployable sensor nodes that sip milliamps and last for months.",
+    title: "IoT",
+    tagline: "Firmware, FPGAs, edge inference",
     icon: CircuitBoard,
-    stack: ["FreeRTOS", "Zephyr", "KiCad", "VHDL"],
+    stack: ["FreeRTOS", "Zephyr", "KiCad"],
     stat: "3.4 mA",
-    statLabel: "Sleep current",
-    accent: MAGENTA,
+    statLabel: "sleep current",
+    color: "#ff00d4",
+    neonClass: "neon-magenta",
   },
 ];
 
@@ -144,89 +131,81 @@ export default function DomainsScroll() {
   return (
     <section
       id="domains"
-      className="gradient-dark-redblue noise cyber-grid relative overflow-hidden py-24 sm:py-32"
+      className="relative overflow-hidden py-20 sm:py-24"
     >
-      {/* Caution-tape top divider */}
-      <div className="caution-stripes absolute left-0 right-0 top-0 z-10 h-4" />
-
-      {/* Big background watermark */}
+      {/* Subtle dark gradient over the global video bg, scoped to this section */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.05]"
-      >
-        <span className="font-display text-[28vw] font-black uppercase leading-none text-white">
-          DOMAINS
-        </span>
-      </div>
+        className="absolute inset-0 -z-[1]"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(5,8,16,0.4) 0%, rgba(5,8,16,0.2) 50%, rgba(5,8,16,0.4) 100%)",
+        }}
+      />
 
-      {/* Section header */}
       <div className="relative z-10 mx-auto max-w-7xl px-6">
+        {/* Minimal header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="mb-16 flex flex-col gap-6"
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.5 }}
+          className="mb-12 flex flex-col gap-3"
         >
           <div className="flex items-center gap-3">
-            <span className="h-px w-12 bg-neon-red/70" />
-            <span className="font-mono-cyber text-xs uppercase tracking-[0.4em] text-neon-cyan">
-              {"section_02 // research_domains"}
+            <span className="h-px w-8 bg-blue-500/60" />
+            <span className="font-mono-cyber text-[10px] uppercase tracking-[0.4em] tone-blue">
+              {"section_02 // domains"}
             </span>
           </div>
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <h2 className="font-display text-5xl font-black uppercase leading-none text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.6)] sm:text-6xl md:text-7xl">
-              All the <span className="neon-red">Domains</span>
-              <br />
-              we operate in
+          <div className="flex flex-col gap-2 lg:flex-row lg:items-end lg:justify-between">
+            <h2 className="font-display text-3xl font-light uppercase tracking-tight text-white sm:text-4xl md:text-5xl">
+              All the <span className="tone-red">domains</span>
             </h2>
-            <p className="max-w-md font-rajdhani text-lg font-light text-zinc-300">
-              Eight research verticals. One collective. Scroll through the
-              entire stack — from silicon to swarm intelligence.
+            <p className="max-w-sm font-body text-sm font-light text-zinc-400">
+              Eight verticals. One collective. From silicon to swarm
+              intelligence.
             </p>
           </div>
         </motion.div>
 
-        {/* Scrollable domain cards */}
-        <div className="cyber-scroll relative z-10 max-h-[80vh] overflow-y-auto pr-3">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {/* Domain cards grid — scrollable */}
+        <div className="cyber-scroll relative z-10 max-h-[78vh] overflow-y-auto pr-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {DOMAINS.map((d, i) => (
-              <DomainCard key={d.id} domain={d} delay={i * 0.08} />
+              <DomainCard key={d.id} domain={d} delay={i * 0.05} />
             ))}
           </div>
         </div>
 
-        {/* Stats strip */}
+        {/* Minimal stats strip */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-16 grid grid-cols-2 gap-6 border-t border-white/10 pt-10 md:grid-cols-4"
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="mt-14 grid grid-cols-2 gap-4 border-t border-white/5 pt-8 md:grid-cols-4"
         >
           {[
-            { v: "8", l: "Research domains", c: RED },
-            { v: "47", l: "Active members", c: CYAN },
-            { v: "12", l: "Patents filed", c: RED },
-            { v: "230+", l: "Projects shipped", c: CYAN },
+            { v: "8", l: "domains", c: "#00fff7" },
+            { v: "47", l: "members", c: "#ff003c" },
+            { v: "12", l: "patents", c: "#b026ff" },
+            { v: "230+", l: "projects", c: "#39ff14" },
           ].map((s) => (
             <div key={s.l} className="text-center md:text-left">
               <div
-                className="font-display text-4xl font-black sm:text-5xl"
-                style={{ color: s.c, textShadow: `0 0 16px ${s.c}80` }}
+                className="font-display text-3xl font-light sm:text-4xl"
+                style={{ color: s.c, textShadow: `0 0 12px ${s.c}80` }}
               >
                 {s.v}
               </div>
-              <div className="mt-1 font-mono-cyber text-[10px] uppercase tracking-[0.25em] text-zinc-400">
+              <div className="mt-0.5 font-mono-cyber text-[9px] uppercase tracking-[0.25em] text-zinc-500">
                 {s.l}
               </div>
             </div>
           ))}
         </motion.div>
       </div>
-
-      {/* Caution-tape bottom divider */}
-      <div className="caution-stripes absolute bottom-0 left-0 right-0 z-10 h-4" />
     </section>
   );
 }
@@ -235,56 +214,68 @@ function DomainCard({ domain, delay }: { domain: Domain; delay: number }) {
   const Icon = domain.icon;
   return (
     <motion.article
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.5, delay }}
-      className="domain-card clip-cyber group relative flex flex-col gap-4 border-2 border-white/15 bg-black/80 p-6 backdrop-blur-sm"
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.4, delay }}
+      className="domain-card clip-cyber group relative flex flex-col gap-3 border bg-black/60 p-4 backdrop-blur-sm"
+      style={{
+        borderColor: `${domain.color}30`,
+        color: domain.color,
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.borderColor = domain.color;
+        e.currentTarget.style.boxShadow = `0 0 18px ${domain.color}40, inset 0 0 18px ${domain.color}08`;
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.borderColor = `${domain.color}30`;
+        e.currentTarget.style.boxShadow = "none";
+      }}
     >
       {/* Index + icon */}
       <div className="flex items-start justify-between">
         <span
-          className="font-display text-5xl font-black opacity-40"
-          style={{ color: domain.accent }}
+          className="font-display text-2xl font-light opacity-50"
+          style={{ color: domain.color }}
         >
           {domain.index}
         </span>
         <div
-          className="flex h-12 w-12 items-center justify-center border-2 transition-transform group-hover:scale-110"
+          className="flex h-9 w-9 items-center justify-center border transition-transform group-hover:scale-110"
           style={{
-            borderColor: domain.accent,
-            color: domain.accent,
-            boxShadow: `0 0 16px ${domain.accent}50`,
+            borderColor: domain.color,
+            color: domain.color,
+            boxShadow: `0 0 10px ${domain.color}50`,
           }}
         >
-          <Icon className="h-6 w-6" />
+          <Icon className="h-4 w-4" />
         </div>
       </div>
 
       {/* Title */}
       <div>
-        <h3 className="font-display text-xl font-bold uppercase tracking-wide text-white">
+        <h3 className="font-display text-base font-medium uppercase tracking-wide text-white">
           {domain.title}
         </h3>
         <p
-          className="mt-1 font-mono-cyber text-[11px] uppercase tracking-[0.2em]"
-          style={{ color: domain.accent }}
+          className="mt-0.5 font-mono-cyber text-[10px] uppercase tracking-[0.15em]"
+          style={{ color: domain.color }}
         >
           {domain.tagline}
         </p>
       </div>
 
-      {/* Description */}
-      <p className="font-rajdhani text-sm font-light leading-relaxed text-zinc-300">
-        {domain.description}
-      </p>
-
       {/* Stack chips */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1.5">
         {domain.stack.map((s) => (
           <span
             key={s}
-            className="border border-white/20 bg-white/5 px-2 py-1 font-mono-cyber text-[10px] uppercase tracking-wider text-zinc-300"
+            className="border px-1.5 py-0.5 font-mono-cyber text-[9px] uppercase tracking-wider"
+            style={{
+              borderColor: `${domain.color}40`,
+              color: domain.color,
+              background: `${domain.color}10`,
+            }}
           >
             {s}
           </span>
@@ -292,14 +283,14 @@ function DomainCard({ domain, delay }: { domain: Domain; delay: number }) {
       </div>
 
       {/* Stat */}
-      <div className="mt-auto flex items-baseline gap-2 border-t border-white/10 pt-4">
+      <div className="mt-auto flex items-baseline gap-1.5 border-t border-white/5 pt-3">
         <span
-          className="font-display text-3xl font-black"
-          style={{ color: domain.accent, textShadow: `0 0 12px ${domain.accent}90` }}
+          className="font-display text-xl font-medium"
+          style={{ color: domain.color, textShadow: `0 0 10px ${domain.color}90` }}
         >
           {domain.stat}
         </span>
-        <span className="font-mono-cyber text-[10px] uppercase tracking-wider text-zinc-400">
+        <span className="font-mono-cyber text-[9px] uppercase tracking-wider text-zinc-500">
           {domain.statLabel}
         </span>
       </div>
