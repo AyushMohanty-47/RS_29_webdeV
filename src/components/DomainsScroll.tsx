@@ -153,7 +153,10 @@ export default function DomainsScroll() {
           className="mb-12 flex flex-col gap-3"
         >
           <div className="flex items-center gap-3">
-            <span className="h-px w-8 bg-blue-500/60" />
+            <span
+              className="h-px w-8"
+              style={{ background: "#00d4ff", boxShadow: "0 0 6px rgba(0,212,255,0.8)" }}
+            />
             <span className="font-mono-cyber text-[10px] uppercase tracking-[0.4em] tone-blue">
               {"section_02 // domains"}
             </span>
