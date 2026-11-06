@@ -101,36 +101,22 @@ export default function DomainsScroll() {
           </div>
         </motion.div>
 
-        {/* Three domain cards sliding left → right in an infinite loop.
-            Each card glitches continuously on hover. Cards are duplicated
-            so the marquee loops seamlessly. Uses Framer Motion for smooth,
-            reliable infinite animation. */}
+        {/* Domain cards sliding from EXTREME LEFT → EXTREME RIGHT in an infinite loop.
+            2 sets of cards with NO gap between them (padding on each card instead).
+            This ensures -50% = exactly one set width = seamless loop.
+            Cards travel from the extreme left edge to the extreme right edge. */}
         <div className="relative z-10 overflow-hidden py-8">
-          {/* Edge fade masks for smooth blend at left/right edges */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 left-0 z-20 w-24"
-            style={{ background: "linear-gradient(90deg, rgba(10,14,31,0.9) 0%, transparent 100%)" }}
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 right-0 z-20 w-24"
-            style={{ background: "linear-gradient(270deg, rgba(10,14,31,0.9) 0%, transparent 100%)" }}
-          />
-
-          {/* Sliding track — duplicated cards for seamless loop.
-              Animates from translateX(-33.33%) to translateX(0%) = left to right */}
           <motion.div
-            className="flex w-max gap-8"
-            animate={{ x: ["-33.333%", "0%"] }}
+            className="flex w-max"
+            animate={{ x: ["-50%", "0%"] }}
             transition={{
-              duration: 25,
+              duration: 18,
               repeat: Infinity,
               ease: "linear",
             }}
           >
-            {[...DOMAIN_CARDS, ...DOMAIN_CARDS, ...DOMAIN_CARDS].map((card, i) => (
-              <div key={`${card.title}-${i}`} className="w-72 shrink-0 sm:w-80">
+            {[...DOMAIN_CARDS, ...DOMAIN_CARDS].map((card, i) => (
+              <div key={`${card.title}-${i}`} className="w-80 shrink-0 px-3 sm:w-96 sm:px-4 md:w-[28rem]">
                 <GlitchCard
                   src={card.src}
                   alt={card.alt}
