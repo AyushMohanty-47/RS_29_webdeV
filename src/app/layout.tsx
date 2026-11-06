@@ -22,9 +22,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NEXUS // Robotics Society",
+  title: "Robotics Society // Where Imagination Meets Innovation",
   description:
-    "NEXUS Robotics Society — Engineering the future through autonomous systems, computer vision, drones and beyond. Cyberpunk-grade robotics research collective.",
+    "Robotics Society — Where Imagination Meets Innovation. A cyberpunk-grade research collective pushing the bleeding edge of autonomous systems, computer vision, drones and beyond.",
   keywords: [
     "Robotics Society",
     "Autonomous Systems",
@@ -32,9 +32,9 @@ export const metadata: Metadata = {
     "Drone Tech",
     "AI Robotics",
     "Cyberpunk",
-    "NEXUS",
+    "Where Imagination Meets Innovation",
   ],
-  authors: [{ name: "NEXUS Robotics Society" }],
+  authors: [{ name: "Robotics Society" }],
 };
 
 export default function RootLayout({

@@ -10,7 +10,6 @@ import {
   Network,
   CircuitBoard,
   Radar,
-  Wind,
   Armchair,
   type LucideIcon,
 } from "lucide-react";
@@ -28,6 +27,12 @@ interface Domain {
   accent: string;
 }
 
+// Accent colors alternate between RED and BLUE/CYAN for that signature cyberpunk feel
+const RED = "#ff0040";
+const CYAN = "#00d4ff";
+const BLUE = "#0080ff";
+const MAGENTA = "#d600ff";
+
 const DOMAINS: Domain[] = [
   {
     id: "autonomy",
@@ -40,7 +45,7 @@ const DOMAINS: Domain[] = [
     stack: ["ROS2", "LiDAR", "Kalman", "MPC"],
     stat: "47ms",
     statLabel: "Perception latency",
-    accent: "#39ff14",
+    accent: CYAN,
   },
   {
     id: "vision",
@@ -53,7 +58,7 @@ const DOMAINS: Domain[] = [
     stack: ["PyTorch", "TensorRT", "OpenCV", "CUDA"],
     stat: "142 FPS",
     statLabel: "Inference throughput",
-    accent: "#00fff7",
+    accent: RED,
   },
   {
     id: "ai",
@@ -66,7 +71,7 @@ const DOMAINS: Domain[] = [
     stack: ["JAX", "Isaac Gym", "RLlib", "LoRA"],
     stat: "1.2M",
     statLabel: "Sim steps / sec",
-    accent: "#ff00a0",
+    accent: BLUE,
   },
   {
     id: "drones",
@@ -79,7 +84,7 @@ const DOMAINS: Domain[] = [
     stack: ["PX4", "VIO", "MAVLink", "ESCs"],
     stat: "32 units",
     statLabel: "Synchronized swarm",
-    accent: "#fcee0a",
+    accent: MAGENTA,
   },
   {
     id: "manipulation",
@@ -92,7 +97,7 @@ const DOMAINS: Domain[] = [
     stack: ["MoveIt2", "F/T Sensing", "URDF", "BLDC"],
     stat: "0.05mm",
     statLabel: "Repeatability",
-    accent: "#39ff14",
+    accent: RED,
   },
   {
     id: "swarm",
@@ -105,7 +110,7 @@ const DOMAINS: Domain[] = [
     stack: ["ESP-NOW", "Gazebo", "Boids", "Consensus"],
     stat: "256 nodes",
     statLabel: "Mesh network",
-    accent: "#d600ff",
+    accent: CYAN,
   },
   {
     id: "humanoid",
@@ -113,12 +118,12 @@ const DOMAINS: Domain[] = [
     title: "Humanoid Robotics",
     tagline: "Bipedal locomotion & balance",
     description:
-      "Whole-body control for bipeds using QP-based inverse dynamics and ZMP stabilization. Our flagship humanoid prototype NEXUS-1 walks, squats, and recovers from shoves.",
+      "Whole-body control for bipeds using QP-based inverse dynamics and ZMP stabilization. Our flagship humanoid prototype walks, squats, and recovers from shoves.",
     icon: Bot,
     stack: ["Pinocchio", "QP", "ZMP", "Mujoco"],
     stat: "1.6 m/s",
     statLabel: "Walk speed",
-    accent: "#00fff7",
+    accent: BLUE,
   },
   {
     id: "iot",
@@ -131,7 +136,7 @@ const DOMAINS: Domain[] = [
     stack: ["FreeRTOS", "Zephyr", "KiCad", "VHDL"],
     stat: "3.4 mA",
     statLabel: "Sleep current",
-    accent: "#fcee0a",
+    accent: MAGENTA,
   },
 ];
 
@@ -139,7 +144,7 @@ export default function DomainsScroll() {
   return (
     <section
       id="domains"
-      className="gradient-red-pink noise relative overflow-hidden py-24 sm:py-32"
+      className="gradient-dark-redblue noise cyber-grid relative overflow-hidden py-24 sm:py-32"
     >
       {/* Caution-tape top divider */}
       <div className="caution-stripes absolute left-0 right-0 top-0 z-10 h-4" />
@@ -147,7 +152,7 @@ export default function DomainsScroll() {
       {/* Big background watermark */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.06]"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.05]"
       >
         <span className="font-display text-[28vw] font-black uppercase leading-none text-white">
           DOMAINS
@@ -164,18 +169,18 @@ export default function DomainsScroll() {
           className="mb-16 flex flex-col gap-6"
         >
           <div className="flex items-center gap-3">
-            <span className="h-px w-12 bg-white/60" />
-            <span className="font-mono-cyber text-xs uppercase tracking-[0.4em] text-white/80">
+            <span className="h-px w-12 bg-neon-red/70" />
+            <span className="font-mono-cyber text-xs uppercase tracking-[0.4em] text-neon-cyan">
               {"section_02 // research_domains"}
             </span>
           </div>
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <h2 className="font-display text-5xl font-black uppercase leading-none text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.4)] sm:text-6xl md:text-7xl">
-              All the <span className="text-neon-yellow">Domains</span>
+            <h2 className="font-display text-5xl font-black uppercase leading-none text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.6)] sm:text-6xl md:text-7xl">
+              All the <span className="neon-red">Domains</span>
               <br />
               we operate in
             </h2>
-            <p className="max-w-md font-rajdhani text-lg font-light text-white/80">
+            <p className="max-w-md font-rajdhani text-lg font-light text-zinc-300">
               Eight research verticals. One collective. Scroll through the
               entire stack — from silicon to swarm intelligence.
             </p>
@@ -197,19 +202,22 @@ export default function DomainsScroll() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-16 grid grid-cols-2 gap-6 border-t border-white/20 pt-10 md:grid-cols-4"
+          className="mt-16 grid grid-cols-2 gap-6 border-t border-white/10 pt-10 md:grid-cols-4"
         >
           {[
-            { v: "8", l: "Research domains" },
-            { v: "47", l: "Active members" },
-            { v: "12", l: "Patents filed" },
-            { v: "230+", l: "Projects shipped" },
+            { v: "8", l: "Research domains", c: RED },
+            { v: "47", l: "Active members", c: CYAN },
+            { v: "12", l: "Patents filed", c: RED },
+            { v: "230+", l: "Projects shipped", c: CYAN },
           ].map((s) => (
             <div key={s.l} className="text-center md:text-left">
-              <div className="font-display text-4xl font-black text-neon-yellow sm:text-5xl">
+              <div
+                className="font-display text-4xl font-black sm:text-5xl"
+                style={{ color: s.c, textShadow: `0 0 16px ${s.c}80` }}
+              >
                 {s.v}
               </div>
-              <div className="mt-1 font-mono-cyber text-[10px] uppercase tracking-[0.25em] text-white/70">
+              <div className="mt-1 font-mono-cyber text-[10px] uppercase tracking-[0.25em] text-zinc-400">
                 {s.l}
               </div>
             </div>
@@ -231,13 +239,12 @@ function DomainCard({ domain, delay }: { domain: Domain; delay: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.5, delay }}
-      className="domain-card group relative flex flex-col gap-4 border-2 border-white/20 bg-black/70 p-6 backdrop-blur-sm"
-      style={{ clipPath: "polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px))" }}
+      className="domain-card clip-cyber group relative flex flex-col gap-4 border-2 border-white/15 bg-black/80 p-6 backdrop-blur-sm"
     >
       {/* Index + icon */}
       <div className="flex items-start justify-between">
         <span
-          className="font-display text-5xl font-black opacity-30"
+          className="font-display text-5xl font-black opacity-40"
           style={{ color: domain.accent }}
         >
           {domain.index}
@@ -247,7 +254,7 @@ function DomainCard({ domain, delay }: { domain: Domain; delay: number }) {
           style={{
             borderColor: domain.accent,
             color: domain.accent,
-            boxShadow: `0 0 16px ${domain.accent}40`,
+            boxShadow: `0 0 16px ${domain.accent}50`,
           }}
         >
           <Icon className="h-6 w-6" />
@@ -268,7 +275,7 @@ function DomainCard({ domain, delay }: { domain: Domain; delay: number }) {
       </div>
 
       {/* Description */}
-      <p className="font-rajdhani text-sm font-light leading-relaxed text-white/75">
+      <p className="font-rajdhani text-sm font-light leading-relaxed text-zinc-300">
         {domain.description}
       </p>
 
@@ -277,7 +284,7 @@ function DomainCard({ domain, delay }: { domain: Domain; delay: number }) {
         {domain.stack.map((s) => (
           <span
             key={s}
-            className="border border-white/20 bg-white/5 px-2 py-1 font-mono-cyber text-[10px] uppercase tracking-wider text-white/70"
+            className="border border-white/20 bg-white/5 px-2 py-1 font-mono-cyber text-[10px] uppercase tracking-wider text-zinc-300"
           >
             {s}
           </span>
@@ -285,16 +292,14 @@ function DomainCard({ domain, delay }: { domain: Domain; delay: number }) {
       </div>
 
       {/* Stat */}
-      <div
-        className="mt-auto flex items-baseline gap-2 border-t border-white/10 pt-4"
-      >
+      <div className="mt-auto flex items-baseline gap-2 border-t border-white/10 pt-4">
         <span
           className="font-display text-3xl font-black"
-          style={{ color: domain.accent, textShadow: `0 0 12px ${domain.accent}80` }}
+          style={{ color: domain.accent, textShadow: `0 0 12px ${domain.accent}90` }}
         >
           {domain.stat}
         </span>
-        <span className="font-mono-cyber text-[10px] uppercase tracking-wider text-white/60">
+        <span className="font-mono-cyber text-[10px] uppercase tracking-wider text-zinc-400">
           {domain.statLabel}
         </span>
       </div>
