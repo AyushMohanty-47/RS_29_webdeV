@@ -22,12 +22,10 @@ interface Domain {
   stack: string[];
   stat: string;
   statLabel: string;
-  // CSS color value + matching utility class name
   color: string;
-  neonClass: string;
+  colorRgb: string; // "r, g, b" for rgba()
 }
 
-// Full cyberpunk neon rainbow — one accent per domain
 const DOMAINS: Domain[] = [
   {
     id: "autonomy",
@@ -39,7 +37,7 @@ const DOMAINS: Domain[] = [
     stat: "47ms",
     statLabel: "latency",
     color: "#00fff7",
-    neonClass: "neon-cyan",
+    colorRgb: "0, 255, 247",
   },
   {
     id: "vision",
@@ -51,7 +49,7 @@ const DOMAINS: Domain[] = [
     stat: "142 FPS",
     statLabel: "throughput",
     color: "#ff003c",
-    neonClass: "neon-red",
+    colorRgb: "255, 0, 60",
   },
   {
     id: "ai",
@@ -63,7 +61,7 @@ const DOMAINS: Domain[] = [
     stat: "1.2M",
     statLabel: "sim steps/s",
     color: "#b026ff",
-    neonClass: "neon-purple",
+    colorRgb: "176, 38, 255",
   },
   {
     id: "drones",
@@ -75,7 +73,7 @@ const DOMAINS: Domain[] = [
     stat: "32 units",
     statLabel: "swarm size",
     color: "#ff7b00",
-    neonClass: "neon-orange",
+    colorRgb: "255, 123, 0",
   },
   {
     id: "manipulation",
@@ -87,7 +85,7 @@ const DOMAINS: Domain[] = [
     stat: "0.05mm",
     statLabel: "repeatability",
     color: "#39ff14",
-    neonClass: "neon-green",
+    colorRgb: "57, 255, 20",
   },
   {
     id: "swarm",
@@ -99,7 +97,7 @@ const DOMAINS: Domain[] = [
     stat: "256",
     statLabel: "mesh nodes",
     color: "#fcee0a",
-    neonClass: "neon-yellow",
+    colorRgb: "252, 238, 10",
   },
   {
     id: "humanoid",
@@ -111,7 +109,7 @@ const DOMAINS: Domain[] = [
     stat: "1.6 m/s",
     statLabel: "walk speed",
     color: "#1e90ff",
-    neonClass: "neon-blue",
+    colorRgb: "30, 144, 255",
   },
   {
     id: "iot",
@@ -123,7 +121,7 @@ const DOMAINS: Domain[] = [
     stat: "3.4 mA",
     statLabel: "sleep current",
     color: "#ff00d4",
-    neonClass: "neon-magenta",
+    colorRgb: "255, 0, 212",
   },
 ];
 
@@ -133,13 +131,30 @@ export default function DomainsScroll() {
       id="domains"
       className="relative overflow-hidden py-20 sm:py-24"
     >
-      {/* Subtle dark gradient over the global video bg, scoped to this section */}
+      {/* Glassmorphism background — frosted glass covering the entire section */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-[1]"
+        className="absolute inset-0 z-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(5,8,16,0.4) 0%, rgba(5,8,16,0.2) 50%, rgba(5,8,16,0.4) 100%)",
+            "linear-gradient(135deg, rgba(15,21,53,0.55) 0%, rgba(10,14,31,0.5) 50%, rgba(42,10,20,0.5) 100%)",
+          backdropFilter: "blur(24px) saturate(150%)",
+          WebkitBackdropFilter: "blur(24px) saturate(150%)",
+        }}
+      />
+      {/* Soft neon glow accents inside the glass */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-20 top-1/4 z-0 h-72 w-72 rounded-full"
+        style={{
+          background: "radial-gradient(circle, rgba(0,212,255,0.2) 0%, transparent 70%)",
+        }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-20 bottom-1/4 z-0 h-72 w-72 rounded-full"
+        style={{
+          background: "radial-gradient(circle, rgba(255,0,60,0.2) 0%, transparent 70%)",
         }}
       />
 
@@ -166,15 +181,14 @@ export default function DomainsScroll() {
               All the <span className="tone-red">domains</span>
             </h2>
             <p className="max-w-sm font-body text-sm font-light text-zinc-400">
-              Eight verticals. One collective. From silicon to swarm
-              intelligence.
+              Eight verticals. One collective. From silicon to swarm intelligence.
             </p>
           </div>
         </motion.div>
 
         {/* Domain cards grid — scrollable */}
         <div className="cyber-scroll relative z-10 max-h-[78vh] overflow-y-auto pr-2">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {DOMAINS.map((d, i) => (
               <DomainCard key={d.id} domain={d} delay={i * 0.05} />
             ))}
@@ -221,47 +235,63 @@ function DomainCard({ domain, delay }: { domain: Domain; delay: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.4, delay }}
-      className="domain-card clip-cyber group relative flex flex-col gap-3 border bg-black/60 p-4 backdrop-blur-sm"
+      className="group relative flex flex-col gap-3 overflow-hidden rounded-xl p-5"
       style={{
-        borderColor: `${domain.color}30`,
-        color: domain.color,
+        // Bold colored gradient background per domain + glassmorphism
+        background: `linear-gradient(135deg, rgba(${domain.colorRgb}, 0.22) 0%, rgba(${domain.colorRgb}, 0.08) 50%, rgba(10, 14, 31, 0.6) 100%)`,
+        backdropFilter: "blur(12px) saturate(140%)",
+        WebkitBackdropFilter: "blur(12px) saturate(140%)",
+        border: `1px solid rgba(${domain.colorRgb}, 0.4)`,
+        boxShadow: `0 4px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06)`,
+        transition: "all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1)",
       }}
       onMouseEnter={(e) => {
         e.currentTarget.style.borderColor = domain.color;
-        e.currentTarget.style.boxShadow = `0 0 18px ${domain.color}40, inset 0 0 18px ${domain.color}08`;
+        e.currentTarget.style.boxShadow = `0 8px 30px rgba(${domain.colorRgb}, 0.3), 0 0 20px rgba(${domain.colorRgb}, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1)`;
+        e.currentTarget.style.transform = "translateY(-4px)";
       }}
       onMouseLeave={(e) => {
-        e.currentTarget.style.borderColor = `${domain.color}30`;
-        e.currentTarget.style.boxShadow = "none";
+        e.currentTarget.style.borderColor = `rgba(${domain.colorRgb}, 0.4)`;
+        e.currentTarget.style.boxShadow = `0 4px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06)`;
+        e.currentTarget.style.transform = "translateY(0)";
       }}
     >
-      {/* Index + icon */}
-      <div className="flex items-start justify-between">
+      {/* Giant watermark index in background */}
+      <span
+        className="pointer-events-none absolute -right-2 -top-4 font-display text-7xl font-black leading-none opacity-10"
+        style={{ color: domain.color }}
+      >
+        {domain.index}
+      </span>
+
+      {/* Index + icon row */}
+      <div className="relative flex items-start justify-between">
         <span
-          className="font-display text-2xl font-light opacity-50"
+          className="font-display text-sm font-bold tracking-widest"
           style={{ color: domain.color }}
         >
           {domain.index}
         </span>
         <div
-          className="flex h-9 w-9 items-center justify-center border transition-transform group-hover:scale-110"
+          className="flex h-10 w-10 items-center justify-center rounded-lg transition-transform group-hover:scale-110"
           style={{
-            borderColor: domain.color,
+            background: `rgba(${domain.colorRgb}, 0.15)`,
+            border: `1px solid rgba(${domain.colorRgb}, 0.5)`,
             color: domain.color,
-            boxShadow: `0 0 10px ${domain.color}50`,
+            boxShadow: `0 0 12px rgba(${domain.colorRgb}, 0.3)`,
           }}
         >
-          <Icon className="h-4 w-4" />
+          <Icon className="h-5 w-5" />
         </div>
       </div>
 
       {/* Title */}
-      <div>
-        <h3 className="font-display text-base font-medium uppercase tracking-wide text-white">
+      <div className="relative">
+        <h3 className="font-display text-lg font-bold uppercase tracking-wide text-white">
           {domain.title}
         </h3>
         <p
-          className="mt-0.5 font-mono-cyber text-[10px] uppercase tracking-[0.15em]"
+          className="mt-1 font-mono-cyber text-[10px] uppercase tracking-[0.15em]"
           style={{ color: domain.color }}
         >
           {domain.tagline}
@@ -269,15 +299,15 @@ function DomainCard({ domain, delay }: { domain: Domain; delay: number }) {
       </div>
 
       {/* Stack chips */}
-      <div className="flex flex-wrap gap-1.5">
+      <div className="relative flex flex-wrap gap-1.5">
         {domain.stack.map((s) => (
           <span
             key={s}
-            className="border px-1.5 py-0.5 font-mono-cyber text-[9px] uppercase tracking-wider"
+            className="rounded px-2 py-0.5 font-mono-cyber text-[9px] uppercase tracking-wider"
             style={{
-              borderColor: `${domain.color}40`,
+              border: `1px solid rgba(${domain.colorRgb}, 0.4)`,
               color: domain.color,
-              background: `${domain.color}10`,
+              background: `rgba(${domain.colorRgb}, 0.1)`,
             }}
           >
             {s}
@@ -286,10 +316,13 @@ function DomainCard({ domain, delay }: { domain: Domain; delay: number }) {
       </div>
 
       {/* Stat */}
-      <div className="mt-auto flex items-baseline gap-1.5 border-t border-white/5 pt-3">
+      <div
+        className="relative mt-auto flex items-baseline gap-1.5 border-t pt-3"
+        style={{ borderColor: `rgba(${domain.colorRgb}, 0.15)` }}
+      >
         <span
-          className="font-display text-xl font-medium"
-          style={{ color: domain.color, textShadow: `0 0 10px ${domain.color}90` }}
+          className="font-display text-2xl font-bold"
+          style={{ color: domain.color, textShadow: `0 0 10px rgba(${domain.colorRgb}, 0.6)` }}
         >
           {domain.stat}
         </span>
