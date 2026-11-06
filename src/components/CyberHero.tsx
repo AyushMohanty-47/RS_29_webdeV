@@ -11,46 +11,33 @@ export default function CyberHero() {
   return (
     <section
       id="hero"
-      className="scanlines relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden"
+      className="scanlines relative flex min-h-screen w-full flex-col items-center overflow-hidden"
     >
       {/* Top nav */}
       <HeroNav />
 
-      {/* Hero content — minimal, centered */}
-      <div className="relative z-20 flex max-w-3xl flex-col items-center px-6 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="mb-5 flex items-center gap-3"
-        >
-          <span className="h-px w-8 bg-blue-500/60" />
-          <span className="font-mono-cyber text-[10px] uppercase tracking-[0.4em] tone-blue">
-            {"est. 2025"}
-          </span>
-          <span className="h-px w-8 bg-red-500/60" />
-        </motion.div>
+      {/* EST. 2025 badge — just below the nav bar */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.2 }}
+        className="relative z-20 mt-20 flex items-center gap-3 px-6"
+      >
+        <span className="h-px w-8 bg-blue-500/60" />
+        <span className="font-mono-cyber text-[10px] uppercase tracking-[0.4em] tone-blue">
+          {"est. 2025"}
+        </span>
+        <span className="h-px w-8 bg-red-500/60" />
+      </motion.div>
 
-        {/* Hero banner — VSSUT poster image (replaces text heading) */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.35 }}
-          className="relative mx-auto flex w-full max-w-xl items-center justify-center sm:max-w-2xl"
-        >
-          <img
-            src="/hero-banner.png"
-            alt="Robotics Society — The Official Robotics Club of VSSUT, Burla"
-            className="mx-auto h-auto w-full object-contain"
-          />
-        </motion.div>
-
+      {/* Hero content — centered (anthem, CTAs, status) */}
+      <div className="relative z-20 flex flex-1 flex-col items-center justify-center px-6 text-center">
         {/* Anthem — minimal two-line */}
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.9, delay: 0.6 }}
-          className="mt-6 font-display text-xs font-light uppercase tracking-[0.4em] sm:text-sm"
+          className="font-display text-xs font-light uppercase tracking-[0.4em] sm:text-sm"
         >
           <span className="tone-blue">Where Imagination</span>
           <span className="mx-2 text-zinc-600">/</span>
@@ -90,6 +77,20 @@ export default function CyberHero() {
         </motion.div>
       </div>
 
+      {/* Hero banner — VSSUT poster image, just above the scroll indicator */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.9, delay: 0.35 }}
+        className="relative z-20 mx-auto mb-16 flex w-full max-w-md items-center justify-center px-6 sm:max-w-lg"
+      >
+        <img
+          src="/hero-banner.png"
+          alt="Robotics Society — The Official Robotics Club of VSSUT, Burla"
+          className="mx-auto h-auto w-full object-contain"
+        />
+      </motion.div>
+
       {/* Scroll indicator */}
       <motion.a
         href="#domains"
@@ -99,7 +100,7 @@ export default function CyberHero() {
           opacity: { duration: 1, delay: 1.3 },
           y: { duration: 2, repeat: Infinity, ease: "easeInOut" },
         }}
-        className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-1 text-zinc-500 hover:tone-blue transition-colors"
+        className="relative z-20 mb-6 flex flex-col items-center gap-1 text-zinc-500 hover:tone-blue transition-colors"
         aria-label="Scroll to domains"
       >
         <span className="font-mono-cyber text-[9px] uppercase tracking-[0.4em]">
