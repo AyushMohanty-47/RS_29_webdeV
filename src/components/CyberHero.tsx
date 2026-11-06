@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import GlitchImage from "./GlitchImage";
+import RobotArm from "./RobotArm";
 
 /**
  * Hero section — minimal, dark blue + dark red.
@@ -15,6 +16,9 @@ export default function CyberHero() {
     >
       {/* Top nav */}
       <HeroNav />
+
+      {/* Robot arm — emerges from behind the nav bar, hand follows cursor */}
+      <RobotArm />
 
       {/* EST. 2025 badge — header, just below the nav bar */}
       <motion.div
