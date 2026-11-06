@@ -31,17 +31,19 @@ export default function CyberHero() {
           <span className="h-px w-8 bg-red-500/60" />
         </motion.div>
 
-        <motion.h1
+        {/* Hero banner — VSSUT poster image (replaces text heading) */}
+        <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, delay: 0.35 }}
-          className="font-display text-3xl font-light uppercase leading-[0.95] tracking-[0.05em] whitespace-nowrap sm:text-5xl md:text-6xl lg:text-7xl"
+          className="relative mx-auto flex w-full max-w-xl items-center justify-center sm:max-w-2xl"
         >
-          <span className="glitch flicker inline-block text-white" data-text="ROBOTICS">
-            ROBOTICS
-          </span>
-          <span className="tone-red font-normal">&nbsp;SOCIETY</span>
-        </motion.h1>
+          <img
+            src="/hero-banner.png"
+            alt="Robotics Society — The Official Robotics Club of VSSUT, Burla"
+            className="mx-auto h-auto w-full object-contain"
+          />
+        </motion.div>
 
         {/* Anthem — minimal two-line */}
         <motion.p
@@ -118,12 +120,12 @@ function HeroNav() {
       transition={{ duration: 0.5 }}
       className="absolute left-0 right-0 top-0 z-30 flex items-center justify-between border-b border-white/5 bg-black/40 px-6 py-3 backdrop-blur-md sm:px-10"
     >
-      <div className="flex items-center gap-2 font-display text-xs font-medium uppercase tracking-[0.3em]">
-        <span className="inline-block h-2.5 w-2.5 rotate-45 border border-blue-400 pulse-glow-blue" />
-        <span className="tone-blue">robotics</span>
-        <span className="text-zinc-600">{"//"}</span>
-        <span className="text-zinc-300">society</span>
-      </div>
+      {/* Brand strip — hoodie blue/red graphic (replaces text logo) */}
+      <img
+        src="/navbar-logo.png"
+        alt="Robotics Society"
+        className="h-6 w-auto object-contain sm:h-8"
+      />
       <ul className="hidden items-center gap-7 font-mono-cyber text-[10px] uppercase tracking-[0.3em] text-zinc-500 md:flex">
         {items.map((item) => (
           <li key={item}>
