@@ -6,16 +6,19 @@ import GlitchCard from "./GlitchCard";
 const DOMAIN_CARDS = [
   {
     src: "/card-coding.png",
+    backSrc: "/card-coding-back-poster.png",
     alt: "Coding domain — Robotics Society VSSUT",
     title: "Coding",
   },
   {
     src: "/card-structural.png",
+    backSrc: "/card-structural-back.png",
     alt: "Structural domain — Robotics Society VSSUT",
     title: "Structural",
   },
   {
     src: "/card-electronics.png",
+    backSrc: "/card-electronics-back.png",
     alt: "Electronics domain — Robotics Society VSSUT",
     title: "Electronics",
   },
@@ -73,7 +76,7 @@ export default function DomainsScroll() {
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6">
+      <div className="relative z-10 mx-auto w-full max-w-none px-4 sm:px-8 lg:px-12">
         {/* Minimal header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -95,9 +98,6 @@ export default function DomainsScroll() {
             <h2 className="font-display text-3xl font-light uppercase tracking-tight text-white sm:text-4xl md:text-5xl">
               All the <span className="tone-red">domains</span>
             </h2>
-            <p className="max-w-sm font-body text-sm font-light text-zinc-400">
-              Eight verticals. One collective. From silicon to swarm intelligence.
-            </p>
           </div>
         </motion.div>
 
@@ -119,7 +119,9 @@ export default function DomainsScroll() {
               <div key={`${card.title}-${i}`} className="w-80 shrink-0 px-3 sm:w-96 sm:px-4 md:w-[28rem]">
                 <GlitchCard
                   src={card.src}
+                  backSrc={card.backSrc}
                   alt={card.alt}
+                  title={card.title}
                   className="rounded-lg"
                 />
               </div>

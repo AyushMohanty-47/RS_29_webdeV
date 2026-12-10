@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Menu } from "lucide-react";
 import GlitchImage from "./GlitchImage";
 
 /**
@@ -108,13 +109,21 @@ export default function CyberHero() {
 }
 
 function HeroNav() {
-  const items = ["home", "domains", "builds", "crew", "contact"];
+  const menuItems = [
+    "Event Participated",
+    "Event Conducted",
+    "Achievements",
+    "Projects",
+    "Team",
+  ];
+
   return (
     <motion.nav
       initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="absolute left-0 right-0 top-0 z-30 flex items-center justify-between border-b border-white/5 bg-black/40 px-6 py-3 backdrop-blur-md sm:px-10"
+      aria-label="Site header"
+      className="absolute left-0 right-0 top-0 z-30 flex items-center border-b border-white/5 bg-black/40 px-6 py-3 backdrop-blur-md sm:px-10"
     >
       {/* Brand strip — hoodie blue/red graphic (replaces text logo) */}
       <img
@@ -122,21 +131,38 @@ function HeroNav() {
         alt="Robotics Society"
         className="h-6 w-auto object-contain sm:h-8"
       />
-      <ul className="hidden items-center gap-7 font-mono-cyber text-[10px] uppercase tracking-[0.3em] text-zinc-500 md:flex">
-        {items.map((item) => (
-          <li key={item}>
-            <a
-              href={`#${item.toLowerCase()}`}
-              className="transition-colors hover:tone-red"
-            >
-              {item}
-            </a>
-          </li>
-        ))}
-      </ul>
-      <div className="font-mono-cyber text-[9px] uppercase tracking-[0.3em] text-zinc-600">
-        v16.0
-      </div>
+      <details className="cyber-menu relative ml-auto">
+        <summary
+          aria-label="Toggle site menu"
+          className="cyber-menu-toggle flex h-11 w-11 cursor-pointer list-none items-center justify-center text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400 [&::-webkit-details-marker]:hidden"
+        >
+          <Menu aria-hidden="true" className="cyber-menu-icon h-5 w-5" />
+        </summary>
+        <div className="cyber-menu-console absolute right-0 top-full mt-3">
+          <img
+            src="/cyberpunk-handheld-terminal.png"
+            alt=""
+            aria-hidden="true"
+            draggable={false}
+          />
+          <div className="cyber-console-screen">
+            <div className="cyber-console-heading">
+              <span className="cyber-menu-live" />
+              <span>SELECT // CHANNEL</span>
+            </div>
+            <ul className="cyber-console-options">
+              {menuItems.map((item, index) => (
+                <li key={item} className="cyber-console-option">
+                  <span className="cyber-console-option-index">0{index + 1}</span>
+                  <span className="cyber-console-option-name">{item}</span>
+                  <span className="cyber-console-option-mark" aria-hidden="true">›</span>
+                </li>
+              ))}
+            </ul>
+            <div className="cyber-console-footer">UPLINK ACTIVE</div>
+          </div>
+        </div>
+      </details>
     </motion.nav>
   );
 }

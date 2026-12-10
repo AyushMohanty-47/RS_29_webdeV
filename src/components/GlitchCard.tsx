@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * GlitchCard — renders an image card with a CONTINUOUS white glitch effect
- * that fires only while the cursor is hovering over the card.
+ * GlitchCard — glitches on pointer contact and flips to its matching artwork.
  *
  * While hovered: two thin white offset copies fade in/out with sliced
  * clip-paths at regular intervals (~130ms), plus a subtle horizontal
@@ -13,17 +12,22 @@ import { useEffect, useRef, useState } from "react";
  */
 export default function GlitchCard({
   src,
+  backSrc,
   alt,
+  title,
   className = "",
 }: {
   src: string;
+  backSrc: string;
   alt: string;
+  title: string;
   className?: string;
 }) {
   const [hovering, setHovering] = useState(false);
+  const [flipped, setFlipped] = useState(false);
   const [slice, setSlice] = useState({ a1: 0, a2: 0, b1: 0, b2: 0, jitter: 0 });
-  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
   const hoveringRef = useRef(false);
+  const pointerTypeRef = useRef<string | null>(null);
 
   // Glitch loop — runs continuously via setInterval, but only sets glitch
   // state when hovering is true. Increased intensity: 80ms interval (faster).
@@ -49,71 +53,83 @@ export default function GlitchCard({
     hoveringRef.current = hovering;
   }, [hovering]);
 
-  // Cleanup all timers on unmount
-  useEffect(() => {
-    return () => {
-      timersRef.current.forEach(clearTimeout);
-      timersRef.current = [];
-    };
-  }, []);
-
   // Increased offset for more visible glitch separation
   const offset = hovering ? 10 : 0;
 
   return (
-    <div
-      className={`relative ${className}`}
-      onMouseEnter={() => setHovering(true)}
-      onMouseLeave={() => setHovering(false)}
+    <button
+      type="button"
+      aria-label={flipped ? `Show the front of the ${title} card` : `Flip the ${title} card to see its artwork`}
+      aria-pressed={flipped}
+      className={`domain-card-trigger ${className}`}
+      onPointerDown={(event) => {
+        pointerTypeRef.current = event.pointerType;
+        setHovering(true);
+      }}
+      onPointerEnter={(event) => {
+        setHovering(true);
+        if (event.pointerType === "mouse") setFlipped(true);
+      }}
+      onPointerLeave={(event) => {
+        setHovering(false);
+        if (event.pointerType === "mouse") setFlipped(false);
+      }}
+      onClick={(event) => {
+        if (event.detail === 0 || pointerTypeRef.current === "touch" || pointerTypeRef.current === "pen") {
+          setFlipped((current) => !current);
+        }
+        pointerTypeRef.current = null;
+      }}
     >
-      {/* White ghost copy — offset left, thin slice */}
-      <img
-        src={src}
-        alt=""
-        aria-hidden
-        className="absolute inset-0 h-full w-full object-contain"
-        style={{
-          zIndex: 1,
-          pointerEvents: "none",
-          mixBlendMode: "screen",
-          opacity: hovering ? 0.8 : 0,
-          transform: `translate(${-offset}px, 0)`,
-          clipPath: hovering
-            ? `inset(${slice.a1}% 0 ${slice.a2}% 0)`
-            : "inset(0 0 0 0)",
-          transition: "opacity 60ms linear",
-        }}
-      />
-      {/* White ghost copy — offset right, different thin slice */}
-      <img
-        src={src}
-        alt=""
-        aria-hidden
-        className="absolute inset-0 h-full w-full object-contain"
-        style={{
-          zIndex: 1,
-          pointerEvents: "none",
-          mixBlendMode: "screen",
-          opacity: hovering ? 0.8 : 0,
-          transform: `translate(${offset}px, 0)`,
-          clipPath: hovering
-            ? `inset(${slice.b1}% 0 ${slice.b2}% 0)`
-            : "inset(0 0 0 0)",
-          transition: "opacity 60ms linear",
-        }}
-      />
-      {/* Main image — clean, with subtle horizontal jitter during glitch */}
-      <img
-        src={src}
-        alt={alt}
-        className="relative z-10 h-auto w-full object-contain"
-        style={{
-          transform: hovering
-            ? `translate(${slice.jitter}px, 0)`
-            : "translate(0, 0)",
-          transition: "transform 60ms linear",
-        }}
-      />
-    </div>
+      <span className={`domain-card-scene${flipped ? " is-flipped" : ""}`}>
+        <span className="domain-card-face domain-card-front" aria-hidden={flipped}>
+          {/* White ghost copy — offset left, sliced during the glitch */}
+          <img
+            src={src}
+            alt=""
+            aria-hidden
+            draggable={false}
+            className="domain-card-art domain-card-ghost"
+            style={{
+              opacity: hovering ? 0.8 : 0,
+              transform: `translate(${-offset}px, 0)`,
+              clipPath: hovering
+                ? `inset(${slice.a1}% 0 ${slice.a2}% 0)`
+                : "inset(0 0 0 0)",
+            }}
+          />
+          {/* White ghost copy — offset right with a different slice */}
+          <img
+            src={src}
+            alt=""
+            aria-hidden
+            draggable={false}
+            className="domain-card-art domain-card-ghost"
+            style={{
+              opacity: hovering ? 0.8 : 0,
+              transform: `translate(${offset}px, 0)`,
+              clipPath: hovering
+                ? `inset(${slice.b1}% 0 ${slice.b2}% 0)`
+                : "inset(0 0 0 0)",
+            }}
+          />
+          {/* Main image jitters while the existing glitch effect is active */}
+          <img
+            src={src}
+            alt={alt}
+            draggable={false}
+            className="domain-card-art domain-card-main"
+            style={{
+              transform: hovering
+                ? `translate(${slice.jitter}px, 0)`
+                : "translate(0, 0)",
+            }}
+          />
+        </span>
+        <span className="domain-card-face domain-card-back" aria-hidden={!flipped}>
+          <img src={backSrc} alt="" aria-hidden draggable={false} />
+        </span>
+      </span>
+    </button>
   );
 }
