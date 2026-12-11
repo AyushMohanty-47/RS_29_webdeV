@@ -153,9 +153,23 @@ function HeroNav() {
             <ul className="cyber-console-options">
               {menuItems.map((item, index) => (
                 <li key={item} className="cyber-console-option">
-                  <span className="cyber-console-option-index">0{index + 1}</span>
-                  <span className="cyber-console-option-name">{item}</span>
-                  <span className="cyber-console-option-mark" aria-hidden="true">›</span>
+                  {item === "Projects" ? (
+                    <a
+                      href="/projects"
+                      className="cyber-console-option-link"
+                      onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")}
+                    >
+                      <span className="cyber-console-option-index">0{index + 1}</span>
+                      <span className="cyber-console-option-name">{item}</span>
+                      <span className="cyber-console-option-mark" aria-hidden="true">›</span>
+                    </a>
+                  ) : (
+                    <>
+                      <span className="cyber-console-option-index">0{index + 1}</span>
+                      <span className="cyber-console-option-name">{item}</span>
+                      <span className="cyber-console-option-mark" aria-hidden="true">›</span>
+                    </>
+                  )}
                 </li>
               ))}
             </ul>
