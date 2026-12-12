@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import type { CSSProperties } from "react";
 
@@ -34,6 +34,9 @@ const nodeWidths = [21, 23, 22, 24, 20];
 const mobileNodeTops = [36, 49, 62, 75, 88];
 
 export default function ProjectsSection() {
+  const { scrollYProgress } = useScroll();
+  const rotorRotation = useTransform(scrollYProgress, [0, 1], [0, 1440]);
+
   return (
     <main className="projects-page min-h-screen">
       <header className="projects-page-header">
@@ -49,26 +52,22 @@ export default function ProjectsSection() {
         <div aria-hidden="true" className="projects-grid absolute inset-0" />
 
         <div className="relative z-10 mx-auto w-full px-4 sm:px-5 lg:px-5">
-          <div className="projects-hero flex min-h-[min(88svh,900px)] flex-col justify-center">
+          <div className="projects-hero relative flex min-h-[min(88svh,900px)] flex-col justify-center">
             <div className="mb-6 flex items-center gap-3 font-mono-cyber text-[10px] uppercase tracking-[0.38em] text-blue-300 sm:mb-8">
               <span className="projects-diamond" />
               <span>section_03 // build archive</span>
             </div>
 
             <div className="projects-title-wrap relative">
-              <h1 className="projects-title" aria-label="Projects">
-                <span className="projects-title-slot" aria-hidden="true" />
-                <span aria-hidden="true">ROJECTS</span>
-              </h1>
-              <motion.div
-                className="projects-p-delivery"
+              <motion.h1
+                className="projects-title"
+                aria-label="Projects"
                 initial={{ x: "-115vw", opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
-                transition={{ type: "spring", stiffness: 44, damping: 13, mass: 1.15, delay: 0.42 }}
-                aria-hidden="true"
+                transition={{ type: "spring", stiffness: 100, damping: 18, mass: 0.75, delay: 0.1 }}
               >
-                <span className="projects-delivered-p">P</span>
-              </motion.div>
+                PROJECTS
+              </motion.h1>
             </div>
 
             <div className="mt-7 flex flex-col justify-between gap-5 border-t border-white/10 pt-5 sm:flex-row sm:items-end">
@@ -79,6 +78,12 @@ export default function ProjectsSection() {
                 <span>SCROLL TO EXPLORE</span>
                 <ArrowDownRight aria-hidden="true" className="h-4 w-4" />
               </a>
+            </div>
+            <div className="scroll-motor" aria-hidden="true">
+              <div className="scroll-motor-assembly">
+                <motion.img className="scroll-motor-fan" src="/scroll-motor-fan.png" alt="" style={{ rotate: rotorRotation }} />
+              </div>
+              <span>SCROLL DRIVE</span>
             </div>
           </div>
 
@@ -165,6 +170,60 @@ export default function ProjectsSection() {
               </div>
             </div>
           </div>
+
+          <section className="project-detail project-detail-tirv" aria-labelledby="tirv-title">
+            <motion.div
+              className="project-detail-image-wrap"
+              initial={{ opacity: 0, x: -36 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, ease: "easeOut" }}
+            >
+              <img src="/project-tirv.png" alt="Terrain inspection rover vehicle displayed in a retro-futuristic computer" />
+            </motion.div>
+            <motion.div
+              className="project-detail-copy"
+              initial={{ opacity: 0, x: 36 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, delay: 0.12, ease: "easeOut" }}
+            >
+              <p className="project-detail-kicker">// project 01 · autonomous systems</p>
+              <h2 id="tirv-title">TIRV</h2>
+              <p className="project-detail-subtitle">Terrain Inspection Rover Vehicle</p>
+              <p className="project-detail-description">
+                The Terrain Inspection Rover Vehicle (TIRV) is an autonomous robotic platform designed for intelligent road inspection and monitoring. It is developed to reduce the time, effort, and risk involved in manually identifying road defects such as potholes and cracks. Using AI-based computer vision, sensors, and GPS, the rover detects surface irregularities and records their exact locations. Its all-terrain chassis and adaptive suspension allow it to operate across varied road conditions. The collected data can support predictive maintenance and smarter infrastructure management, with future integration of IRI and PCI road-health indices.
+              </p>
+              <div className="project-detail-tags"><span>AI VISION</span><span>GPS MAPPING</span><span>FIELD ROBOTICS</span></div>
+            </motion.div>
+          </section>
+
+          <section className="project-detail project-detail-photogrammetry" aria-labelledby="photogrammetry-title">
+            <motion.div
+              className="project-detail-image-wrap"
+              initial={{ opacity: 0, x: -36 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, ease: "easeOut" }}
+            >
+              <img src="/project-photogrammetry.png" alt="Photogrammetry camera rig displayed in a retro computer" />
+            </motion.div>
+            <motion.div
+              className="project-detail-copy"
+              initial={{ opacity: 0, x: 36 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, delay: 0.12, ease: "easeOut" }}
+            >
+              <p className="project-detail-kicker">// project 02 · 3d reconstruction</p>
+              <h2 id="photogrammetry-title">Photogrammetry</h2>
+              <p className="project-detail-subtitle">Accessible 3D capture system</p>
+              <p className="project-detail-description">
+                The Photogrammetry Tool is a low-cost system designed to create accurate 3D digital models from photographs. It is developed to make 3D reconstruction more accessible without relying on expensive dedicated 3D scanners. A standard camera captures multiple images of an object from different angles using a mechanically assisted setup. These images are processed through photogrammetry software to reconstruct the object as a detailed 3D model. The system provides a simple and affordable solution for education, research, product visualization, and reverse-engineering applications.
+              </p>
+              <div className="project-detail-tags"><span>3D RECONSTRUCTION</span><span>COMPUTER VISION</span><span>LOW-COST SYSTEMS</span></div>
+            </motion.div>
+          </section>
         </div>
       </section>
     </main>
