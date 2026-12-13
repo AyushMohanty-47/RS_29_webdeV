@@ -824,7 +824,6 @@
   justify-items: center;
   gap: .35rem;
   pointer-events: none;
-  filter: drop-shadow(0 0 14px rgba(0, 212, 255, .2));
 }
 .scroll-motor-assembly { position: relative; width: 100%; aspect-ratio: 1; }
 .scroll-motor-body, .scroll-motor-fan { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -913,3 +912,32 @@
  .achievement-flip-card:nth-child(4) { grid-column:3 / span 2; }
  .achievement-flip-card:nth-child(5) { grid-column:2 / span 2; }
 }
+.events-participated-title { max-width:100%; justify-content:center; flex-wrap:wrap; white-space:normal; text-align:center; font-size:clamp(2rem,9vw,8rem); line-height:1.02; }
+@media(max-width:640px) { .events-participated-title { font-size:clamp(2rem,10vw,4rem); } }
+.events-participated-page { background:#fff; color:#111; }
+.events-participated-page .projects-section { background:#fff; }
+.events-participated-page .projects-page-header { background:#fff; border-bottom-color:rgba(0,0,0,.14); }
+.events-participated-page .projects-grid { display:none; }
+.events-participated-page .scroll-motor-fan { filter:brightness(0); }
+.events-participated-page .projects-hero .text-blue-300 { color:#111; }
+.events-participated-page .projects-title { color:transparent; -webkit-text-stroke-color:#c8202a; text-shadow:none; }
+.events-participated-page .projects-hero p,
+.events-participated-page .projects-archive h2,
+.events-participated-page .projects-home-link,
+.events-participated-page .projects-archive span { color:#111; }
+.events-participated-page .projects-home-link span,
+.events-participated-page .projects-scroll-cue,
+.events-participated-page .projects-archive p { color:#c8202a; }
+.events-participated-page .projects-scroll-cue:hover { color:#111; text-shadow:none; }
+.events-participated-page .projects-hero .border-t,
+.events-participated-page .projects-archive .border-b { border-color:rgba(0,0,0,.18); }
+.events-participated-page .scroll-motor span { color:#111; }
+.events-participated-page .events-participated-archive { position:relative; isolation:isolate; padding:clamp(2rem,5vw,5rem) 0 0; background:#fff; }
+.events-participated-page .events-participated-archive::before { content:none; }
+.events-participated-page .events-participated-archive .border-b { border-color:rgba(0,0,0,.22); }
+.events-participated-gallery { padding:0 0 4rem; background:#fff; color:#111; }
+.events-participated-gallery .achievement-card-back { background:#fff; border:1px solid rgba(0,0,0,.2)!important; }
+.events-participated-gallery .achievement-card-face { background:#fff; }
+.events-participated-gallery .achievement-card-back > span:first-child,
+.events-participated-gallery .achievement-card-accent { color:#c8202a; }
+.events-participated-gallery .achievement-card-back h3 { color:#111; }
