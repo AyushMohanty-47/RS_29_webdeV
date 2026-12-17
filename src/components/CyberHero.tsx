@@ -153,9 +153,9 @@ function HeroNav() {
             <ul className="cyber-console-options">
               {menuItems.map((item, index) => (
                 <li key={item} className="cyber-console-option">
-                  {item === "Projects" || item === "Achievements" || item === "Event Participated" ? (
+                  {item === "Projects" || item === "Achievements" || item === "Event Participated" || item === "Event Conducted" || item === "Team" ? (
                     <a
-                      href={item === "Projects" ? "/projects" : item === "Achievements" ? "/achievements" : "/events-participated"}
+                      href={item === "Projects" ? "/projects" : item === "Achievements" ? "/achievements" : item === "Event Participated" ? "/events-participated" : item === "Event Conducted" ? "/events-conducted" : "/team"}
                       className="cyber-console-option-link"
                       onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")}
                     >
