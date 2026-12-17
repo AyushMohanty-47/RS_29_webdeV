@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { useState } from "react";
+import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 
 const rosterTabs = [
   { id: "2027", label: "2027 // BATCH", title: "2027 Batch" },
@@ -38,7 +39,47 @@ function memberRole(batch: RosterTabId, index: number) {
 export default function TeamPage() {
   const [activeTab, setActiveTab] = useState<RosterTabId>("2027");
   const [flippedCard, setFlippedCard] = useState<number | null>(null);
+  const [sliderPosition, setSliderPosition] = useState(0);
+  const [sliderTilt, setSliderTilt] = useState(0);
+  const lastSliderMove = useRef({ value: 0, time: 0 });
+  const tiltResetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const activeRoster = rosterTabs.find((tab) => tab.id === activeTab)!;
+  const sliderProgress = (sliderPosition / (rosterTabs.length - 1)) * 100;
+
+  useEffect(() => () => {
+    if (tiltResetTimer.current) clearTimeout(tiltResetTimer.current);
+  }, []);
+
+  function moveSlider(position: number) {
+    const now = performance.now();
+    const previousMove = lastSliderMove.current;
+    const elapsed = Math.max(now - previousMove.time, 20);
+    const velocity = previousMove.time ? (position - previousMove.value) / elapsed : 0;
+    setSliderTilt(Math.max(-18, Math.min(18, velocity * 420)));
+    lastSliderMove.current = { value: position, time: now };
+    setSliderPosition(position);
+
+    if (tiltResetTimer.current) clearTimeout(tiltResetTimer.current);
+    tiltResetTimer.current = setTimeout(() => setSliderTilt(0), 220);
+  }
+
+  function selectRoster(index: number) {
+    const tab = rosterTabs[index];
+    if (!tab) return;
+
+    moveSlider(index);
+    setActiveTab(tab.id);
+    setFlippedCard(null);
+  }
+
+  function handleSliderChange(position: number) {
+    moveSlider(position);
+    const nearestTab = rosterTabs[Math.round(position)];
+    if (nearestTab && nearestTab.id !== activeTab) {
+      setActiveTab(nearestTab.id);
+      setFlippedCard(null);
+    }
+  }
 
   return (
     <main className="team-page min-h-screen overflow-hidden bg-[#090b10] text-white">
@@ -59,7 +100,14 @@ export default function TeamPage() {
         <div className="team-hero-grid" aria-hidden="true" />
         <div className="team-hero-copy">
           <p className="team-eyebrow"><span>01</span> // THE PEOPLE BEHIND THE BUILDS</p>
-          <h1 id="team-title">OUR<br /><em>TEAM</em></h1>
+          <motion.h1
+            id="team-title"
+            initial={{ x: "-115vw", opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ type: "spring", stiffness: 220, damping: 24, mass: 0.55, delay: 0 }}
+          >
+            OUR<br /><em>TEAM</em>
+          </motion.h1>
           <p className="team-hero-subtitle">One team. Many disciplines. Built to make ideas move.</p>
           <a className="team-cta" href="#roster">Meet the roster <span aria-hidden="true">↘</span></a>
         </div>
@@ -78,18 +126,37 @@ export default function TeamPage() {
           <p>Choose a group to view its members. Flip any card to find their social links.</p>
         </div>
 
-        <div className="team-tabs" role="group" aria-label="Team batch, alumni, and faculty tabs">
-          {rosterTabs.map((tab, index) => (
-            <button
-              key={tab.id}
-              type="button"
-              className={`team-tab${activeTab === tab.id ? " is-active" : ""}`}
-              aria-pressed={activeTab === tab.id}
-              onClick={() => { setActiveTab(tab.id); setFlippedCard(null); }}
-            >
-              <span>{String(index + 1).padStart(2, "0")}</span>{tab.label}
-            </button>
-          ))}
+        <div className="team-volume-control">
+          <div className="team-volume-heading">
+            <span>ROSTER // SELECTION</span>
+            <strong>{activeRoster.title}</strong>
+          </div>
+          <input
+            className="team-volume-slider"
+            type="range"
+            min={0}
+            max={rosterTabs.length - 1}
+            step="any"
+            value={sliderPosition}
+            aria-label="Select roster batch or faculty"
+            aria-valuetext={activeRoster.title}
+            onChange={(event) => handleSliderChange(Number(event.currentTarget.value))}
+            style={{ "--slider-progress": `${sliderProgress}%`, "--slider-tilt": `${sliderTilt}deg` } as CSSProperties}
+          />
+          <div className="team-volume-markers" role="group" aria-label="Jump to a roster group">
+            {rosterTabs.map((tab, index) => (
+              <button
+                key={tab.id}
+                type="button"
+                className={`team-volume-marker${activeTab === tab.id ? " is-active" : ""}`}
+                aria-pressed={activeTab === tab.id}
+                onClick={() => selectRoster(index)}
+              >
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <span>{tab.label}</span>
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="team-roster-heading">
